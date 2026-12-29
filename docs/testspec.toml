@@ -1,0 +1,57 @@
+[condition.source_size]
+label = "入力寸法（px）"
+note = "単体テストの幅と高さは画像を確保せず整数で渡す。"
+
+[condition.fixture]
+label = "試料"
+default = "PNG"
+note = "外部テストの初期状態はファイル1枚を追加し、空の出力先を選択した状態である。"
+
+[condition.fmt]
+label = "出力形式"
+default = "JPEG"
+
+[condition.mode]
+label = "リサイズ方法"
+default = "指定なし"
+
+[condition.amount]
+label = "指定値"
+default = "空"
+note = "幅と高さは px、倍率は % で指定する。「空」は未入力である。"
+
+[condition.quality]
+label = "品質"
+default = "90"
+note = "PNG でも入力範囲は同じである。"
+
+[expectation.exp_size]
+label = "計算後の寸法（px）または例外"
+
+[expectation.exp_error]
+label = "設定エラーの箇所"
+
+[expectation.exp_rows]
+label = "一覧の結果（追加順）"
+
+[expectation.exp_files]
+label = "新規保存数"
+unit = "件"
+
+[expectation.exp_image]
+label = "保存形式と寸法（px）"
+
+[expectation.exp_alpha]
+label = "左側の画素"
+
+[report]
+title = "画像一括変換ツールのテスト報告書"
+policy = "寸法境界は整数計算で切り分ける。外部テストは選択・通知ダイアログを代替し、Tk の操作結果と実ファイルを照合する。"
+scope = "ファイル収集、形式変換、リサイズ、品質、設定の検査、競合保護、失敗後の継続と結果一覧。"
+
+[files]
+spec = [
+    "docs/testspec.toml", "docs/index.md", "docs/items.md", "docs/features/*.md",
+    "docs/requirements.md", "docs/spec.md", "docs/design.md", "docs/implementation.md", "tests/*.py",
+]
+tool = ["tool/*.py", "requirements.txt"]
