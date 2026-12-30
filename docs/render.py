@@ -269,6 +269,8 @@ class Renderer:
         if part == "matrix":
             rows = [["要求", "仕様", "設計", "実装", "外部テスト", "結果"]]
             for requirement, spec, designs, implementations, items in audit.matrix(self.needs):
+                if spec is None and audit.children(self.needs, requirement):
+                    continue
                 results = [audit.outcome(self.needs, item) for item in items]
                 failed = [f"{item['case_no']} {label}" for item, (label, _) in zip(items, results) if label != "合格"]
                 rows.append([self.link(requirement), self.link(spec) if spec else "",
